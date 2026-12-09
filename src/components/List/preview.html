@@ -1,0 +1,11 @@
+<!-- @dsCard group="Data display" height=270 subtitle="Rows for lists" -->
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px}</style></head><body><div id="root" class="g-root"></div><script>
+const G=window.Graphite;const {Icon,Stack,Inline,Surface,Text,Divider,Button,IconButton,TextField,Textarea,Select,Checkbox,Switch,SegmentedControl,Badge,Banner,Skeleton,EmptyState,Toast,Card,Stat,Sparkline,DataTable,List,Tabs,Menu,Tooltip,Dialog,Drawer,ApprovalBar,Avatar,ScheduleGrid,ChartFrame,AppShell,ListRow,Field}=G;const h=React.createElement;const useState=React.useState;
+function App(){
+
+const [s,setS]=useState(1);
+return h(Stack,{gap:4,style:{maxWidth:460}},h(List,{items:[{id:1,title:'Reply to Northgate Packaging',meta:'Draft ready · 09:14',selected:s===1,onClick:()=>setS(1),leading:h(Avatar,{name:'Northgate Packaging'}),trailing:h(Badge,{tone:'warning'},'Pending')},{id:2,title:'Reply to Ashby Textiles',meta:'Sent · yesterday',selected:s===2,onClick:()=>setS(2),leading:h(Avatar,{name:'Ashby Textiles'}),trailing:h(Badge,{tone:'success'},'Sent')},{id:3,title:'Reply to Kerr and Daughters',meta:'Draft ready · 8 Dec',selected:s===3,onClick:()=>setS(3),leading:h(Avatar,{name:'Kerr Daughters'}),trailing:h(Badge,{tone:'warning'},'Pending')}]}));
+
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

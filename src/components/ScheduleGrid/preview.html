@@ -1,0 +1,13 @@
+<!-- @dsCard group="Data display" height=330 subtitle="People by day" -->
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px}</style></head><body><div id="root" class="g-root"></div><script>
+const G=window.Graphite;const {Icon,Stack,Inline,Surface,Text,Divider,Button,IconButton,TextField,Textarea,Select,Checkbox,Switch,SegmentedControl,Badge,Banner,Skeleton,EmptyState,Toast,Card,Stat,Sparkline,DataTable,List,Tabs,Menu,Tooltip,Dialog,Drawer,ApprovalBar,Avatar,ScheduleGrid,ChartFrame,AppShell,ListRow,Field}=G;const h=React.createElement;const useState=React.useState;
+function App(){
+
+const cols=[{id:'mon',label:'Mon',sub:'9'},{id:'tue',label:'Tue',sub:'10'},{id:'wed',label:'Wed',sub:'11'},{id:'thu',label:'Thu',sub:'12'},{id:'fri',label:'Fri',sub:'13'}];
+const rows=[{id:'a',label:'Mara Ellison',sub:'Days'},{id:'b',label:'Tomas Bright',sub:'Days'},{id:'c',label:'Priya Shah',sub:'Nights'},{id:'d',label:'Jon Okafor',sub:'Days'}];
+const cells={a:{mon:{state:'booked',label:'Booked'},tue:{state:'sick'},wed:{state:'sick'},thu:{state:'available'},fri:{state:'available'}},b:{mon:{state:'booked'},tue:{state:'available'},wed:{state:'available'},thu:{state:'booked'},fri:{state:'off'}},c:{mon:{state:'off'},tue:{state:'off'},wed:{state:'available'},thu:{state:'available'},fri:{state:'available'}},d:{mon:{state:'available'},tue:{state:'needs'},wed:{state:'booked'},thu:{state:'off'},fri:{state:'available'}}};
+return h(ScheduleGrid,{rows,columns:cols,cells,rowLabel:'Carer',onCellClick:()=>{}});
+
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

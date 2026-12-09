@@ -1,0 +1,10 @@
+<!-- @dsCard group="Feedback" height=230 subtitle="Inline messages" -->
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px}</style></head><body><div id="root" class="g-root"></div><script>
+const G=window.Graphite;const {Icon,Stack,Inline,Surface,Text,Divider,Button,IconButton,TextField,Textarea,Select,Checkbox,Switch,SegmentedControl,Badge,Banner,Skeleton,EmptyState,Toast,Card,Stat,Sparkline,DataTable,List,Tabs,Menu,Tooltip,Dialog,Drawer,ApprovalBar,Avatar,ScheduleGrid,ChartFrame,AppShell,ListRow,Field}=G;const h=React.createElement;const useState=React.useState;
+function App(){
+
+return h(Stack,{gap:3},h(Banner,{tone:'info',title:'Import runs at 03:00',action:h(Button,{size:'sm'},'Run now')}),h(Banner,{tone:'warning',title:'3 quotes expire tomorrow'},'Approve or decline them to keep suppliers waiting less.'),h(Banner,{tone:'danger',title:'Email sync failed'},'Reconnect the mailbox to receive new quotes.'),h(Banner,{tone:'success',title:'Reply sent'}));
+
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

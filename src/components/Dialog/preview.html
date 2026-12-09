@@ -1,0 +1,11 @@
+<!-- @dsCard group="Overlays" height=150 subtitle="Modal" -->
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px}</style></head><body><div id="root" class="g-root"></div><script>
+const G=window.Graphite;const {Icon,Stack,Inline,Surface,Text,Divider,Button,IconButton,TextField,Textarea,Select,Checkbox,Switch,SegmentedControl,Badge,Banner,Skeleton,EmptyState,Toast,Card,Stat,Sparkline,DataTable,List,Tabs,Menu,Tooltip,Dialog,Drawer,ApprovalBar,Avatar,ScheduleGrid,ChartFrame,AppShell,ListRow,Field}=G;const h=React.createElement;const useState=React.useState;
+function App(){
+
+const [o,setO]=useState(true);
+return h('div',null,h(Button,{onClick:()=>setO(true)},'Open dialog'),h('div',{style:{position:'relative',height:0}}),o&&h('div',{style:{position:'relative',height:300,margin:'12px 0',borderRadius:12,overflow:'hidden',transform:'translateZ(0)'}},h(Dialog,{open:true,title:'Decline this quote?',onClose:()=>setO(false),footer:[h(Button,{key:1,variant:'ghost',onClick:()=>setO(false)},'Keep'),h(Button,{key:2,variant:'danger'},'Decline quote')]},'Northgate Packaging will receive your reply. This cannot be undone.')));
+
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

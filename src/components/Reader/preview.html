@@ -1,0 +1,12 @@
+<!-- @dsCard group="Layout" height=780 width=1050 subtitle="Reading column + side rail" -->
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px}</style></head><body><div id="root" class="g-root"></div><script>
+const G=window.Graphite;const {Icon,Stack,Inline,Surface,Text,Divider,Button,IconButton,TextField,Textarea,Select,Checkbox,Switch,SegmentedControl,Badge,Banner,Skeleton,EmptyState,Toast,Card,Stat,Sparkline,DataTable,List,Tabs,Menu,Tooltip,Dialog,Drawer,ApprovalBar,Avatar,ScheduleGrid,ChartFrame,AppShell,ListRow,Field,Page,Reader,SplitView,Grid}=G;const h=React.createElement;const useState=React.useState;const F=(w,c,ex)=>h('div',{style:Object.assign({width:w,border:'1px dashed var(--border-control)',borderRadius:12,padding:16,overflow:'hidden',background:'var(--bg)',boxSizing:'border-box'},ex)},c);
+function App(){
+
+const art=[h(Text,{key:'t',variant:'title',as:'h2'},'Weekly summary'),h(Text,{key:'m',variant:'caption',tone:'muted',as:'div'},'Prepared 9 Dec 2026, 08:00'),h('p',{key:'a',style:{margin:'16px 0 0'}},'The main change this week is that three suppliers sent revised quotes, and two of them are lower than the quotes they replace. The long text sits in a column measured in characters, so it stays comfortable to read at any screen width.'),h('p',{key:'b'},'On a wide screen the space beside the text is used by a side rail that holds the supporting material: the chart, the sources and related items. On a phone the rail drops below the text.')];
+const aside=[h(ChartFrame,{key:'c',title:'Quotes received',subtitle:'Count per week',height:140,source:'Source: inbox'},null),h(Card,{key:'s',title:'Sources'},h(Text,{variant:'caption',tone:'muted'},'Northgate quote Q-2041, Ashby quote Q-2038'))];
+return h(Stack,{gap:6},h(Text,{variant:'label',tone:'muted'},'Wide (1000px)'),F(1000,h(Reader,{aside},art)),h(Text,{variant:'label',tone:'muted'},'Phone (390px)'),F(390,h(Reader,{aside},art)));
+
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

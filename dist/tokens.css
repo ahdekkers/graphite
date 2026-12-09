@@ -1,0 +1,105 @@
+/* Graphite — generated from tokens.json. Do not edit by hand. */
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root, [data-theme="dark"] {
+  --bg: #0e1214;
+  --surface: #151a1d;
+  --surface-raised: #1c2226;
+  --surface-sunken: #0a0d0f;
+  --hairline: #262e33;
+  --border-control: #66737a;
+  --ink: #e8edef;
+  --ink-muted: #9aa7ad;
+  --brand: #3fc1b0;
+  --brand-hover: #62d3c4;
+  --on-brand: #06201c;
+  --brand-subtle: #12302c;
+  --success: #6cb4f2;
+  --success-subtle: #14293a;
+  --warning: #e5ab4a;
+  --warning-subtle: #342a14;
+  --danger: #f27a76;
+  --danger-subtle: #3a1b1b;
+  --focus: #7ab8ff;
+  --scrim: rgba(5,8,10,0.66);
+  --chart-1: #3fc1b0;
+  --chart-2: #e5ab4a;
+  --chart-3: #6cb4f2;
+  --chart-4: #d98cc0;
+  --chart-5: #9aa7ad;
+  --shadow-raised: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.45);
+  --shadow-overlay: 0 24px 64px rgba(0,0,0,0.6);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f4f6f7;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #e9eef0;
+  --hairline: #dce2e5;
+  --border-control: #6b7a82;
+  --ink: #12181b;
+  --ink-muted: #4e5b62;
+  --brand: #0b6b60;
+  --brand-hover: #095248;
+  --on-brand: #ffffff;
+  --brand-subtle: #d9f0ec;
+  --success: #16639e;
+  --success-subtle: #dcebf7;
+  --warning: #855400;
+  --warning-subtle: #f6e8cc;
+  --danger: #b3261e;
+  --danger-subtle: #f8dcda;
+  --focus: #0b6bcb;
+  --scrim: rgba(18,24,27,0.48);
+  --chart-1: #0b6b60;
+  --chart-2: #855400;
+  --chart-3: #16639e;
+  --chart-4: #9c3f80;
+  --chart-5: #4e5b62;
+  --shadow-raised: 0 8px 24px rgba(18,24,27,0.14);
+  --shadow-overlay: 0 24px 64px rgba(18,24,27,0.22);
+  color-scheme: light;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --control-sm: 28px;
+  --control-md: 36px;
+  --control-lg: 44px;
+  --layer-menu: 20;
+  --layer-overlay: 40;
+  --layer-toast: 60;
+  --width-reading: 68ch;
+  --width-content: 1120px;
+  --width-wide: 1480px;
+  --width-rail: 320px;
+  --width-list: 360px;
+  --width-nav: 232px;
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+html { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }

@@ -1,0 +1,11 @@
+<!-- @dsCard group="Workflow" height=230 subtitle="Approve, edit, reject" -->
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px}</style></head><body><div id="root" class="g-root"></div><script>
+const G=window.Graphite;const {Icon,Stack,Inline,Surface,Text,Divider,Button,IconButton,TextField,Textarea,Select,Checkbox,Switch,SegmentedControl,Badge,Banner,Skeleton,EmptyState,Toast,Card,Stat,Sparkline,DataTable,List,Tabs,Menu,Tooltip,Dialog,Drawer,ApprovalBar,Avatar,ScheduleGrid,ChartFrame,AppShell,ListRow,Field}=G;const h=React.createElement;const useState=React.useState;
+function App(){
+
+const [busy,setBusy]=useState(false);
+return h(Stack,{gap:4},h(ApprovalBar,{title:'AI reply to Northgate Packaging',meta:'Drafted 09:14 from their quote Q-2041',onApprove:()=>{setBusy(true);setTimeout(()=>setBusy(false),1200)},onEdit:()=>{},onReject:()=>{},busy,approveLabel:'Approve and send'}),h(ApprovalBar,{title:'Carer cover for Tuesday',onApprove:()=>{},approveLabel:'Assign Jon'}));
+
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

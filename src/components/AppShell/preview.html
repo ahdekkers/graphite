@@ -1,0 +1,11 @@
+<!-- @dsCard group="Navigation" height=480 subtitle="App frame" -->
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px}</style></head><body><div id="root" class="g-root"></div><script>
+const G=window.Graphite;const {Icon,Stack,Inline,Surface,Text,Divider,Button,IconButton,TextField,Textarea,Select,Checkbox,Switch,SegmentedControl,Badge,Banner,Skeleton,EmptyState,Toast,Card,Stat,Sparkline,DataTable,List,Tabs,Menu,Tooltip,Dialog,Drawer,ApprovalBar,Avatar,ScheduleGrid,ChartFrame,AppShell,ListRow,Field}=G;const h=React.createElement;const useState=React.useState;
+function App(){
+
+const [a,setA]=useState('quotes');
+return h('div',{style:{border:'1px solid var(--hairline)',borderRadius:'var(--radius-lg)',overflow:'hidden',height:420,position:'relative',transform:'translateZ(0)'}},h(AppShell,{brand:'Quotes',active:a,onNavigate:setA,nav:[{id:'quotes',label:'Quotes',icon:'mail',badge:3},{id:'suppliers',label:'Suppliers',icon:'users'},{id:'reports',label:'Reports',icon:'chart'},{id:'settings',label:'Settings',icon:'settings'}],title:'Quotes',subtitle:'3 waiting for approval',actions:h(Button,{variant:'primary',icon:'plus'},'New quote')},h(Stack,{gap:4},h(Banner,{tone:'warning',title:'3 quotes expire tomorrow'}),h(Card,{title:'Pending approval'},'Content goes here.'))));
+
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

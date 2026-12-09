@@ -1,0 +1,10 @@
+<!-- @dsCard group="Data display" height=230 subtitle="Panel container" -->
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px}</style></head><body><div id="root" class="g-root"></div><script>
+const G=window.Graphite;const {Icon,Stack,Inline,Surface,Text,Divider,Button,IconButton,TextField,Textarea,Select,Checkbox,Switch,SegmentedControl,Badge,Banner,Skeleton,EmptyState,Toast,Card,Stat,Sparkline,DataTable,List,Tabs,Menu,Tooltip,Dialog,Drawer,ApprovalBar,Avatar,ScheduleGrid,ChartFrame,AppShell,ListRow,Field}=G;const h=React.createElement;const useState=React.useState;
+function App(){
+
+return h(Inline,{gap:4,align:'flex-start',wrap:true},h(Card,{title:'Supplier quote',subtitle:'Received 9 Dec, 09:14',actions:h(Badge,{tone:'warning'},'Pending'),footer:[h(Button,{key:1,variant:'ghost'},'Decline'),h(Button,{key:2,variant:'primary'},'Review')],style:{width:340}},h(Stack,{gap:2},h(Text,null,'Northgate Packaging'),h(Text,{variant:'figure'},'£4,820.00'))),h(Card,{title:'Plain card',style:{width:240}},'Body only.'));
+
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

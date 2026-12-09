@@ -1,0 +1,23 @@
+{
+  "name": "graphite-design-system",
+  "version": "1.0.0",
+  "description": "Graphite: dark-first design system for web apps. Tokens, Geist fonts, React components and plain CSS.",
+  "private": true,
+  "license": "UNLICENSED",
+  "files": [
+    "dist",
+    "docs",
+    "CLAUDE_SNIPPET.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "snippets": "node scripts/snippets.mjs",
+    "check": "node scripts/check.mjs",
+    "release": "npm run build && npm run snippets && npm run check"
+  },
+  "devDependencies": {
+    "js-beautify": "^1.15.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

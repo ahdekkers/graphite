@@ -1,0 +1,15 @@
+<!-- @dsCard group="Data display" height=640 width=900 subtitle="Table that becomes a list" -->
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px}</style></head><body><div id="root" class="g-root"></div><script>
+const G=window.Graphite;const {Icon,Stack,Inline,Surface,Text,Divider,Button,IconButton,TextField,Textarea,Select,Checkbox,Switch,SegmentedControl,Badge,Banner,Skeleton,EmptyState,Toast,Card,Stat,Sparkline,DataTable,List,Tabs,Menu,Tooltip,Dialog,Drawer,ApprovalBar,Avatar,ScheduleGrid,ChartFrame,AppShell,ListRow,Field,Page,Reader,SplitView,Grid}=G;const h=React.createElement;const useState=React.useState;const F=(w,c,ex)=>h('div',{style:Object.assign({width:w,border:'1px dashed var(--border-control)',borderRadius:12,padding:16,overflow:'hidden',background:'var(--bg)',boxSizing:'border-box'},ex)},c);
+function App(){
+
+const [sort,setSort]=useState({key:'amount',dir:'desc'});
+const base=[{id:1,supplier:'Northgate Packaging',amount:4820,status:'pending',date:'9 Dec'},{id:2,supplier:'Ashby Textiles',amount:12950.5,status:'approved',date:'8 Dec'},{id:3,supplier:'Kerr & Daughters',amount:860,status:'pending',date:'8 Dec'},{id:4,supplier:'Lowmoor Print',amount:2140,status:'declined',date:'5 Dec'}];
+const rows=base.slice().sort((a,b)=>{const d=sort.dir==='asc'?1:-1;return (a[sort.key]>b[sort.key]?1:-1)*d;});
+const tone={pending:'warning',approved:'success',declined:'danger'};const word={pending:'Pending',approved:'Approved',declined:'Declined'};
+const t=h(DataTable,{sort,onSort:setSort,rows,selectedKey:1,onRowClick:()=>{},mobileRow:r=>({title:r.supplier,meta:r.date+' · £'+r.amount.toLocaleString('en-GB'),trailing:h(Badge,{tone:tone[r.status]},word[r.status])}),columns:[{key:'supplier',header:'Supplier',sortable:true},{key:'status',header:'Status',render:r=>h(Badge,{tone:tone[r.status]},word[r.status])},{key:'date',header:'Received'},{key:'amount',header:'Amount (GBP)',numeric:true,sortable:true,render:r=>r.amount.toLocaleString('en-GB',{minimumFractionDigits:2})}],footer:{supplier:'Total',amount:'20,770.50',status:'',date:''}});
+return h(Stack,{gap:6},h(Text,{variant:'label',tone:'muted'},'Wide (800px)'),F(800,t),h(Text,{variant:'label',tone:'muted'},'Phone (390px): same data as a list, with mobileRow'),F(390,t));
+
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

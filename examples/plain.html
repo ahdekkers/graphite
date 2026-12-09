@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphite: plain HTML demo</title>
+<link rel="stylesheet" href="../dist/graphite.css">
+<style>html,body{margin:0}main{max-width:var(--width-content);margin:0 auto;padding:var(--space-6) var(--space-4)}</style>
+</head>
+<body class="g-root">
+<main class="g-stack" style="gap:var(--space-6)">
+  <h1 class="g-text g-t-title">Weekly summary</h1>
+  <div class="g-banner g-banner--warning" role="status"><div class="g-bd"><div class="g-bt">3 quotes expire tomorrow</div></div></div>
+  <section class="g-card">
+    <div class="g-card-h"><div class="g-stack" style="gap:2px"><h3 class="g-text g-t-heading">Supplier quote</h3><span class="g-text g-t-caption g-tone-muted">Received 9 Dec</span></div><span class="g-badge g-badge--warning">Pending</span></div>
+    <div class="g-card-b"><span class="g-text g-t-figure">£4,820.00</span></div>
+    <div class="g-card-f"><button class="g-btn g-btn--ghost" type="button">Decline</button><button class="g-btn g-btn--primary" type="button">Review</button></div>
+  </section>
+  <label class="g-switch"><input type="checkbox" role="switch" checked><span class="g-track"></span>Auto-send approved replies</label>
+</main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Layout" height=860 width=1050 subtitle="List and detail" -->
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px}</style></head><body><div id="root" class="g-root"></div><script>
+const G=window.Graphite;const {Icon,Stack,Inline,Surface,Text,Divider,Button,IconButton,TextField,Textarea,Select,Checkbox,Switch,SegmentedControl,Badge,Banner,Skeleton,EmptyState,Toast,Card,Stat,Sparkline,DataTable,List,Tabs,Menu,Tooltip,Dialog,Drawer,ApprovalBar,Avatar,ScheduleGrid,ChartFrame,AppShell,ListRow,Field,Page,Reader,SplitView,Grid}=G;const h=React.createElement;const useState=React.useState;const F=(w,c,ex)=>h('div',{style:Object.assign({width:w,border:'1px dashed var(--border-control)',borderRadius:12,padding:16,overflow:'hidden',background:'var(--bg)',boxSizing:'border-box'},ex)},c);
+function App(){
+
+const [sel,setSel]=useState(null);
+const items=[{id:1,title:'Northgate Packaging',meta:'Quote Q-2041 · 09:14',trailing:h(Badge,{tone:'warning'},'Pending')},{id:2,title:'Ashby Textiles',meta:'Quote Q-2038 · yesterday',trailing:h(Badge,{tone:'success'},'Sent')},{id:3,title:'Kerr and Daughters',meta:'Quote Q-2035 · 8 Dec',trailing:h(Badge,{tone:'warning'},'Pending')}];
+const mk=(s,set)=>items.map(i=>Object.assign({},i,{selected:s===i.id,onClick:()=>set(i.id)}));
+const detail=h(Card,{title:'Reply draft',subtitle:'Drafted 09:14 from quote Q-2041'},h(Stack,{gap:4},h(Text,{variant:'body-lg'},'Hi Mara, thanks for the updated quote. Could you confirm lead time for 200 units?'),h(ApprovalBar,{title:'Ready to send',onApprove:()=>{},onEdit:()=>{},approveLabel:'Approve and send'})));
+const [s2,setS2]=useState(1);const [s3,setS3]=useState(null);
+return h(Stack,{gap:6},h(Text,{variant:'label',tone:'muted'},'Wide (1000px): list and detail side by side'),F(1000,h(SplitView,{list:h(List,{items:mk(s2,setS2)}),detail:detail,showDetail:true})),h(Text,{variant:'label',tone:'muted'},'Phone (390px): one pane at a time, tap a row to open, Back returns'),F(390,h(SplitView,{list:h(List,{items:mk(s3,setS3)}),detail:detail,showDetail:s3!=null,onBack:()=>setS3(null)})));
+
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

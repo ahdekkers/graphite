@@ -1,0 +1,11 @@
+<!-- @dsCard group="Forms" height=120 subtitle="Filters and view modes" -->
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px}</style></head><body><div id="root" class="g-root"></div><script>
+const G=window.Graphite;const {Icon,Stack,Inline,Surface,Text,Divider,Button,IconButton,TextField,Textarea,Select,Checkbox,Switch,SegmentedControl,Badge,Banner,Skeleton,EmptyState,Toast,Card,Stat,Sparkline,DataTable,List,Tabs,Menu,Tooltip,Dialog,Drawer,ApprovalBar,Avatar,ScheduleGrid,ChartFrame,AppShell,ListRow,Field}=G;const h=React.createElement;const useState=React.useState;
+function App(){
+
+const [v,setV]=useState('pending');const [r,setR]=useState('week');
+return h(Stack,{gap:4},h(SegmentedControl,{label:'Filter',value:v,onChange:setV,options:[{value:'pending',label:'Pending'},{value:'approved',label:'Approved'},{value:'all',label:'All'}]}),h(SegmentedControl,{size:'sm',label:'View',value:r,onChange:setR,options:[{value:'week',label:'Week',icon:'calendar'},{value:'month',label:'Month'}]}));
+
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

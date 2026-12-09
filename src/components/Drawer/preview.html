@@ -1,0 +1,11 @@
+<!-- @dsCard group="Overlays" height=150 subtitle="Side panel" -->
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px}</style></head><body><div id="root" class="g-root"></div><script>
+const G=window.Graphite;const {Icon,Stack,Inline,Surface,Text,Divider,Button,IconButton,TextField,Textarea,Select,Checkbox,Switch,SegmentedControl,Badge,Banner,Skeleton,EmptyState,Toast,Card,Stat,Sparkline,DataTable,List,Tabs,Menu,Tooltip,Dialog,Drawer,ApprovalBar,Avatar,ScheduleGrid,ChartFrame,AppShell,ListRow,Field}=G;const h=React.createElement;const useState=React.useState;
+function App(){
+
+const [o,setO]=useState(true);
+return h('div',null,h(Button,{onClick:()=>setO(true)},'Open drawer'),o&&h('div',{style:{position:'relative',height:340,margin:'12px 0',borderRadius:12,overflow:'hidden',transform:'translateZ(0)'}},h(Drawer,{open:true,title:'Tuesday cover',subtitle:'Priya Shah is off sick',onClose:()=>setO(false),footer:[h(Button,{key:1,variant:'ghost',onClick:()=>setO(false)},'Close'),h(Button,{key:2,variant:'primary'},'Assign Jon')]},h(List,{items:[{id:1,title:'Jon Okafor',meta:'Available · 0 hours this week',leading:h(Avatar,{name:'Jon Okafor'}),trailing:h(Badge,{tone:'success'},'Free')},{id:2,title:'Tomas Bright',meta:'Booked 6 of 8 hours',leading:h(Avatar,{name:'Tomas Bright'}),trailing:h(Badge,{tone:'warning'},'Busy')}]}))));
+
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

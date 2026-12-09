@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphite: React demo</title>
+<link rel="stylesheet" href="../dist/tokens.css">
+<link rel="stylesheet" href="../dist/bundle.css">
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../dist/vendor/react.production.min.js"></script>
+<script src="../dist/vendor/react-dom.production.min.js"></script>
+<script src="../dist/bundle.js"></script>
+<script>
+const { AppShell, SplitView, List, Card, Badge, ApprovalBar, Textarea, SegmentedControl, Stack, Text, Grid, Stat, Button } = window.Graphite;
+const h = React.createElement;
+const data = [
+  { id: 1, title: 'Northgate Packaging', meta: 'Quote Q-2041 · 09:14', status: 'pending', draft: 'Hi Mara, thanks for the updated quote. Could you confirm lead time for 200 units?' },
+  { id: 2, title: 'Ashby Textiles', meta: 'Quote Q-2038 · yesterday', status: 'sent', draft: 'Thanks, we will place the order this week.' },
+  { id: 3, title: 'Kerr and Daughters', meta: 'Quote Q-2035 · 8 Dec', status: 'pending', draft: 'Could you resend the price list in GBP?' },
+];
+function App() {
+  const [filter, setFilter] = React.useState('pending');
+  const [sel, setSel] = React.useState(1);
+  const [open, setOpen] = React.useState(true);
+  const rows = data.filter((d) => filter === 'all' || d.status === filter);
+  const cur = data.find((d) => d.id === sel);
+  const list = h(Stack, { gap: 3 },
+    h(SegmentedControl, { label: 'Filter', value: filter, onChange: setFilter, options: [{ value: 'pending', label: 'Pending' }, { value: 'sent', label: 'Sent' }, { value: 'all', label: 'All' }] }),
+    h(List, { items: rows.map((d) => ({ id: d.id, title: d.title, meta: d.meta, selected: d.id === sel, onClick: () => { setSel(d.id); setOpen(true); }, trailing: h(Badge, { tone: d.status === 'sent' ? 'success' : 'warning' }, d.status === 'sent' ? 'Sent' : 'Pending') })) }));
+  const detail = cur && h(Card, { title: 'Reply draft', subtitle: 'Drafted from quote ' + cur.meta.split(' · ')[0].replace('Quote ', '') },
+    h(Stack, { gap: 4 }, h(Textarea, { label: 'Draft', defaultValue: cur.draft, key: cur.id }), h(ApprovalBar, { title: 'Ready to send', onApprove() {}, onEdit() {}, approveLabel: 'Approve and send' })));
+  return h(AppShell, { brand: 'Quotes', width: 'wide', active: 'quotes', nav: [{ id: 'quotes', label: 'Quotes', icon: 'mail', badge: 2 }, { id: 'suppliers', label: 'Suppliers', icon: 'users' }, { id: 'settings', label: 'Settings', icon: 'settings' }], title: 'Quotes', subtitle: '2 waiting for approval' },
+    h(Grid, { min: 180 }, h(Card, null, h(Stat, { label: 'Pending', value: '2' })), h(Card, null, h(Stat, { label: 'Sent this week', value: '9', delta: '+3' }))),
+    h(SplitView, { list, detail, showDetail: open, onBack: () => setOpen(false) }));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
